@@ -1,5 +1,7 @@
 # 凛 · BLOG
 
+[开发笔记 · 从 Markdown 到博客页面](https://katorinfun.com/articles/2)　[全部项目](https://katorinfun.com/projects)
+
 一个用 Spring Boot 和 Thymeleaf 写的个人博客。文章保留 Markdown 原文，阅读时由服务端转成 HTML。后台同时维护项目简介、封面和代码仓库链接。
 
 ## 从源码开始看
