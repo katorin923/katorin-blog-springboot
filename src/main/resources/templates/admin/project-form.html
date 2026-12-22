@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${isEdit} ? '编辑项目 | Admin' : '新建项目 | Admin'">项目编辑</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/admin.css}"/>
+</head>
+<body>
+<th:block th:replace="~{fragments/siteadmin :: adminHeader('projects')}"></th:block>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Project Editor</span>
+                <h1 class="section-title" th:text="${isEdit} ? '编辑项目' : '新建项目'">新建项目</h1>
+            </div>
+
+            <div class="admin-message admin-message--error"
+                 th:if="${errorMessage != null}"
+                 th:text="${errorMessage}">提交失败</div>
+
+            <form class="admin-form"
+                  th:action="@{/admin/projects/save}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  th:object="${projectForm}">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{currentImagePath}">
+
+                <div class="admin-form-grid">
+                    <label class="admin-field">
+                        <span>标题</span>
+                        <input type="text" th:field="*{title}" required maxlength="200">
+                    </label>
+                    <label class="admin-field">
+                        <span>GitHub 链接</span>
+                        <input type="url" th:field="*{githubLink}" required placeholder="https://github.com/your/repo">
+                    </label>
+                    <label class="admin-field admin-field--full">
+                        <span>摘要</span>
+                        <input type="text" th:field="*{summary}" required maxlength="500">
+                    </label>
+                    <label class="admin-field admin-field--full">
+                        <span>项目封面图</span>
+                        <input type="file"
+                               name="imageFile"
+                               accept=".jpg,.jpeg,.png,.gif,.webp"
+                               data-preview-target="projectImagePreview">
+                    </label>
+                </div>
+
+                <div class="admin-image-preview">
+                    <img id="projectImagePreview"
+                         th:if="${projectForm.currentImagePath != null and !#strings.isEmpty(projectForm.currentImagePath)}"
+                         th:src="${projectForm.currentImagePath}"
+                         alt="project image preview">
+                </div>
+
+                <div class="admin-form-actions">
+                    <a class="btn btn-ghost" th:href="@{/admin/projects}">返回列表</a>
+                    <button class="btn btn-primary" type="submit" th:text="${isEdit} ? '保存修改' : '创建项目'">创建项目</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/static/js/common.js}"></script>
+<script th:src="@{/static/js/admin.js}"></script>
+</body>
+</html>
+

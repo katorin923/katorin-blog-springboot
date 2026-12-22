@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: KatoRinBrog
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mvc_blog?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: ${BLOG_DB_USER}
+    password: ${BLOG_DB_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:sql/article_schema.sql
+  thymeleaf:
+    cache: true
+  mvc:
+    static-path-pattern: /static/**
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 30d
+          cache-public: true
+
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.lwyatt.pojo
+  type-handlers-package: com.lwyatt.repository.typehandler
+
+app:
+  upload-dir: uploads
+
+server:
+  address: 127.0.0.1
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,image/svg+xml

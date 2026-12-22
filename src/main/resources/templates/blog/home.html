@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>凛·BLOG|首页</title>
+  <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}" />
+  <link rel="stylesheet" th:href="@{/static/css/index.css}" />
+</head>
+<body>
+
+                          <!-- ===== HEADER ===== -->
+<th:block th:replace="~{fragments/site :: siteHeader('home')}"></th:block>
+
+<!--  <header class="site-header">-->
+<!--    <div class="container header-inner">-->
+<!--      <a href="#home" class="logo">Lwyatt-BLOG<span class="logo-dot">.</span></a>-->
+<!--      <nav class="nav">-->
+<!--        <a href="#home" class="nav-link active">首页</a>-->
+<!--        <a th:href="@{/articles}" class="nav-link">文章</a>-->
+<!--        <a th:href="@{/admin/login}" class="nav-link">管理</a>-->
+<!--        <a href="#about" class="nav-link">关于</a>-->
+<!--      </nav>-->
+<!--      <button class="menu-btn" id="menuBtn" aria-label="菜单">-->
+<!--        <span></span><span></span><span></span>-->
+<!--      </button>-->
+<!--    </div>-->
+<!--  </header>-->
+
+  <!-- ===== MOBILE NAV ===== -->
+<!--  <div class="mobile-nav" id="mobileNav">-->
+<!--    <a href="#home" class="mobile-nav-link">首页</a>-->
+<!--    <a th:href="@{/articles}" class="mobile-nav-link">文章</a>-->
+<!--    <a href="#" class="mobile-nav-link">项目</a>-->
+<!--    <a href="#about" class="mobile-nav-link">关于</a>-->
+<!--  </div>-->
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+
+      <!-- 左侧：文字内容 -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">— Welcome to my space</div>
+        <h1 class="hero-title">记录思考<br />分享灵感</h1>
+        <p class="hero-desc">
+          这里是我的个人博客，记录技术探索、生活感悟与创意灵感。<br />
+          每一篇文章都是一次真诚的表达。
+        </p>
+        <div class="hero-actions">
+          <a th:href="@{/articles}" class="btn btn-primary">浏览文章 →</a>
+          <a href="#about" class="btn btn-ghost">了解我</a>
+        </div>
+      </div>
+
+      <!-- 右侧：头像区域 -->
+      <div class="hero-avatar-wrap">
+        <!-- 装饰色块（Neo-Brutalism 风格，位于头像后方） -->
+        <div class="hero-avatar-deco hero-avatar-deco--blue"></div>
+        <div class="hero-avatar-deco hero-avatar-deco--yellow"></div>
+
+        <!-- 头像主框 —— 替换图片只需修改 src 即可 -->
+        <div class="hero-avatar-frame">
+          <div class="avatar-placeholder" aria-label="博客标志">L</div>
+        </div>
+
+        <!-- 悬浮标签装饰 -->
+        <div class="hero-avatar-badge">Lwyatt ✦</div>
+      </div>
+
+    </div>
+    <div class="hero-scroll-hint">↓</div>
+  </section>
+
+  <!-- ===== articles ===== -->
+  <section class="articles" id="articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Selected Work</span>
+        <h2 class="section-title">最新文章</h2>
+      </div>
+      <div class="article-list">
+        <a class="article-item"
+           th:each="article, stat : ${latestArticles}"
+           th:href="@{/articles/{id}(id=${article.id})}">
+          <div class="article-num" th:text="${#numbers.formatInteger(stat.count, 2)}">01</div>
+          <div class="article-info">
+            <h3 class="article-name" th:text="${article.title}">文章标题</h3>
+            <p class="article-desc" th:text="${article.summary}">文章摘要</p>
+          </div>
+          <div class="article-tags">
+            <span th:text="${article.category}">分类</span>
+            <span th:text="${article.createdAt}">时间</span>
+          </div>
+          <span class="article-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <th:block th:replace="~{fragments/site :: siteAbout}"></th:block>
+
+<!--  &lt;!&ndash; ===== CONTACT ===== &ndash;&gt;-->
+<!--  <th:block th:replace="~{fragments/site :: siteNewsletter}"></th:block>-->
+
+  <!-- ===== FOOTER ===== -->
+  <th:block th:replace="~{fragments/site :: siteFooter}"></th:block>
+
+  <script th:src="@{/static/js/common.js}"></script>
+</body>
+</html>
+

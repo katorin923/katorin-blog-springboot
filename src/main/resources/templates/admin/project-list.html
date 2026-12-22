@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目管理 | Admin</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/admin.css}"/>
+</head>
+<body>
+<th:block th:replace="~{fragments/siteadmin :: adminHeader('projects')}"></th:block>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <div class="container">
+            <div class="section-header admin-header-row">
+                <div>
+                    <span class="section-tag">Admin Dashboard</span>
+                    <h1 class="section-title">项目管理</h1>
+                </div>
+                <a class="btn btn-primary" th:href="@{/admin/projects/new}">新建项目</a>
+            </div>
+
+            <div class="admin-message admin-message--success"
+                 th:if="${successMessage != null}"
+                 th:text="${successMessage}">操作成功</div>
+            <div class="admin-message admin-message--error"
+                 th:if="${errorMessage != null}"
+                 th:text="${errorMessage}">操作失败</div>
+
+            <div class="admin-view-switch">
+                <a class="admin-view-switch__item" th:href="@{/admin/articles}">文章管理</a>
+                <a class="admin-view-switch__item active" th:href="@{/admin/projects}">项目管理</a>
+            </div>
+
+            <div class="admin-empty" th:if="${#lists.isEmpty(projects)}">
+                暂无项目，点击右上角“新建项目”开始创建。
+            </div>
+
+            <div class="admin-list" th:if="${!#lists.isEmpty(projects)}">
+                <article class="admin-item admin-item--project" th:each="project : ${projects}">
+                    <div class="admin-item__cover">
+                        <img th:if="${project.imagePath != null and !#strings.isEmpty(project.imagePath)}"
+                             th:src="${project.imagePath}"
+                             alt="project cover">
+                    </div>
+                    <div class="admin-item__body">
+                        <h3 class="admin-item__title" th:text="${project.title}">项目标题</h3>
+                        <p class="admin-item__summary" th:text="${project.summary}">项目摘要</p>
+                        <a class="admin-item__link"
+                           th:href="${project.githubLink}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           th:text="${project.githubLink}">GitHub</a>
+                    </div>
+                    <div class="admin-item__actions">
+                        <a class="btn btn-ghost" th:href="@{/admin/projects/{id}/edit(id=${project.id})}">编辑</a>
+                        <form th:action="@{/admin/projects/{id}/delete(id=${project.id})}"
+                              method="post"
+                              class="admin-delete-form">
+                            <button type="submit" class="btn btn-outline admin-btn-danger">删除</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/static/js/common.js}"></script>
+<script th:src="@{/static/js/admin.js}"></script>
+</body>
+</html>
+

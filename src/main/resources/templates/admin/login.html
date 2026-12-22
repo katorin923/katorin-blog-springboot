@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理员登录 | Blog</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/admin.css}"/>
+</head>
+<body class="admin-login-body">
+<main class="admin-login-main">
+    <section class="admin-login-card">
+        <span class="section-tag">Admin Access</span>
+        <h1 class="section-title">管理员登录</h1>
+        <p class="admin-login-desc">登录后进入后台管理，默认展示文章管理视图。</p>
+
+        <div class="admin-message admin-message--error" th:if="${loginError}">
+            用户名或密码错误，请重试。
+        </div>
+        <div class="admin-message admin-message--success" th:if="${logoutSuccess}">
+            已安全退出登录。
+        </div>
+
+        <form class="admin-login-form" th:action="@{/admin/login}" method="post">
+            <label class="admin-field">
+                <span>账号</span>
+                <input id="username" name="username" type="text" required>
+            </label>
+            <label class="admin-field">
+                <span>密码</span>
+                <input id="password" name="password" type="password" required>
+            </label>
+            <button class="btn btn-primary admin-login-submit" type="submit">登录后台</button>
+        </form>
+
+        <a class="admin-login-back" th:href="@{/articles}">返回博客前台</a>
+    </section>
+</main>
+</body>
+</html>
+

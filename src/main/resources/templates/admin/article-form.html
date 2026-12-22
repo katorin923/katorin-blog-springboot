@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${isEdit} ? '编辑文章 | Admin' : '新建文章 | Admin'">文章编辑</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/admin.css}"/>
+</head>
+<body>
+<th:block th:replace="~{fragments/siteadmin :: adminHeader('articles')}"></th:block>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Article Editor</span>
+                <h1 class="section-title" th:text="${isEdit} ? '编辑文章' : '新建文章'">新建文章</h1>
+            </div>
+
+            <div class="admin-message admin-message--error"
+                 th:if="${errorMessage != null}"
+                 th:text="${errorMessage}">提交失败</div>
+
+            <form class="admin-form" th:action="@{/admin/articles/save}" method="post" th:object="${articleForm}">
+                <input type="hidden" th:field="*{id}">
+                <div class="admin-form-grid">
+                    <label class="admin-field">
+                        <span>标题</span>
+                        <input type="text" th:field="*{title}" required maxlength="200">
+                    </label>
+                    <label class="admin-field">
+                        <span>分类</span>
+                        <input type="text" th:field="*{category}" maxlength="100" placeholder="例如：后端 / 前端 / 随笔">
+                    </label>
+                    <label class="admin-field admin-field--full">
+                        <span>摘要</span>
+                        <input type="text" th:field="*{summary}" required maxlength="500">
+                    </label>
+                    <label class="admin-field admin-field--full">
+                        <span>标签（逗号分隔）</span>
+                        <input type="text" th:field="*{tagsText}" placeholder="springboot,mybatis,java">
+                    </label>
+                </div>
+
+                <label class="admin-field admin-field--full admin-field--textarea">
+                    <span>正文（Markdown）</span>
+                    <textarea th:field="*{content}" rows="18" required></textarea>
+                </label>
+
+                <div class="admin-form-actions">
+                    <a class="btn btn-ghost" th:href="@{/admin/articles}">返回列表</a>
+                    <button class="btn btn-primary" type="submit" th:text="${isEdit} ? '保存修改' : '创建文章'">创建文章</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/static/js/common.js}"></script>
+</body>
+</html>
+

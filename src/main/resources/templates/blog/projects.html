@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>凛·BLOG|项目列表</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/projects.css}"/>
+</head>
+<body>
+<th:block th:replace="~{fragments/site :: siteHeader('projects')}"></th:block>
+
+<section class="featured projects-page" id="projects">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Selected Projects</span>
+            <h2 class="section-title">项目作品</h2>
+        </div>
+
+        <div class="post-grid" th:if="${!#lists.isEmpty(projects)}">
+            <article class="post-card"
+                     th:each="project, stat : ${projects}"
+                     th:classappend="${stat.first} ? ' post-card--featured' : ''">
+                <div class="post-card-img">
+                    <img th:if="${project.imagePath != null and !#strings.isEmpty(project.imagePath)}"
+                         th:src="${project.imagePath}"
+                         th:alt="${project.title}"
+                         style="width:100%;height:100%;object-fit:cover;display:block;">
+                    <div class="post-card-img-placeholder"
+                         th:if="${project.imagePath == null or #strings.isEmpty(project.imagePath)}"
+                         style="background: var(--bg-blue);">
+                        <span class="post-card-img-icon">#</span>
+                    </div>
+                </div>
+                <div class="post-card-body">
+                    <div class="post-meta">
+                        <span class="post-tag">项目</span>
+                        <span class="post-date" th:text="${project.createdAt}">2026-01-01</span>
+                    </div>
+                    <h3 class="post-title" th:text="${project.title}">项目标题</h3>
+                    <p class="post-excerpt" th:text="${project.summary}">项目摘要</p>
+                    <a class="post-read-more"
+                       th:href="${project.githubLink}"
+                       target="_blank"
+                       rel="noopener noreferrer">查看 GitHub -></a>
+                </div>
+            </article>
+        </div>
+
+        <div class="load-more-wrap" th:if="${#lists.isEmpty(projects)}">
+            <a class="btn btn-outline" href="javascript:void(0)">暂无项目，稍后更新</a>
+        </div>
+    </div>
+</section>
+
+<th:block th:replace="~{fragments/site :: siteNewsletter}"></th:block>
+<th:block th:replace="~{fragments/site :: siteFooter}"></th:block>
+
+<script th:src="@{/static/js/common.js}"></script>
+</body>
+</html>
+

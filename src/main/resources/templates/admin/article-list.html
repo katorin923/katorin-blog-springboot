@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文章管理 | Admin</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}"/>
+    <link rel="stylesheet" th:href="@{/static/css/admin.css}"/>
+</head>
+<body>
+<th:block th:replace="~{fragments/siteadmin :: adminHeader('articles')}"></th:block>
+
+<main class="admin-main">
+    <section class="admin-panel">
+        <div class="container">
+            <div class="section-header admin-header-row">
+                <div>
+                    <span class="section-tag">Admin Dashboard</span>
+                    <h1 class="section-title">文章管理</h1>
+                </div>
+                <a class="btn btn-primary" th:href="@{/admin/articles/new}">新建文章</a>
+            </div>
+
+            <div class="admin-message admin-message--success"
+                 th:if="${successMessage != null}"
+                 th:text="${successMessage}">操作成功</div>
+            <div class="admin-message admin-message--error"
+                 th:if="${errorMessage != null}"
+                 th:text="${errorMessage}">操作失败</div>
+
+            <div class="admin-view-switch">
+                <a class="admin-view-switch__item active" th:href="@{/admin/articles}">文章管理</a>
+                <a class="admin-view-switch__item" th:href="@{/admin/projects}">项目管理</a>
+            </div>
+
+            <div class="admin-empty" th:if="${#lists.isEmpty(articles)}">
+                暂无文章，点击右上角“新建文章”开始创建。
+            </div>
+
+            <div class="admin-list" th:if="${!#lists.isEmpty(articles)}">
+                <article class="admin-item" th:each="article : ${articles}">
+                    <div class="admin-item__body">
+                        <h3 class="admin-item__title" th:text="${article.title}">文章标题</h3>
+                        <p class="admin-item__summary" th:text="${article.summary}">文章摘要</p>
+                    </div>
+                    <div class="admin-item__actions">
+                        <a class="btn btn-ghost" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">编辑</a>
+                        <form th:action="@{/admin/articles/{id}/delete(id=${article.id})}"
+                              method="post"
+                              class="admin-delete-form"
+                              data-requires-password="true">
+                            <input type="hidden" name="confirmPassword" value="">
+                            <button type="submit" class="btn btn-outline admin-btn-danger">删除</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/static/js/common.js}"></script>
+<script th:src="@{/static/js/admin.js}"></script>
+</body>
+</html>
+

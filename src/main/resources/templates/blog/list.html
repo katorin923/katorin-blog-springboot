@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>凛·BLOG|文章列表</title>
+    <link rel="stylesheet" th:href="@{/static/css/common.css(v=20260517)}" />
+    <link rel="stylesheet" th:href="@{/static/css/articles.css}" />
+</head>
+<body>
+<th:block th:replace="~{fragments/site :: siteHeader('articles')}"></th:block>
+<!--<p><a th:href="@{/admin/login}">Admin login</a></p>-->
+<!-- ===== ARTICLE HUB ===== -->
+<section class="article-hub" id="articles-top">
+    <div class="article-hub-deco article-hub-deco--blue"></div>
+    <div class="article-hub-deco article-hub-deco--yellow"></div>
+    <div class="article-hub-deco article-hub-deco--green"></div>
+    <div class="container article-hub-inner">
+        <div class="section-header article-hub-header">
+            <span class="section-tag">Reading Index</span>
+            <h1 class="section-title">文章总览</h1>
+            <p class="article-hub-subtitle">
+                保持阅读节奏，按主题快速浏览。当前页展示 4 篇文章入口，点击可进入具体文章页。
+            </p>
+            <p th:if="${notFound}">-------当前文章未找到，看看别的吧！-------</p>
+        </div>
+        <div class="article-options" id="articleOptions">
+            <a class="article-option"
+               th:each="article, stat : ${articleList}"
+               th:href="@{/articles/{id}(id=${article.id})}">
+                <div class="article-option-head">
+                    <span class="article-option-index"
+                          th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+                    <span class="article-option-category"
+                          th:text="${article.category}">Category</span>
+                    <span class="article-option-meta"
+                          th:text="${article.createdAt}">time</span>
+                </div>
+                <h3 class="article-option-title"
+                    th:text="${article.title}">Title</h3>
+                <p class="article-option-excerpt"
+                   th:text="${article.summary}">Summary</p>
+                <div class="article-option-foot">
+                    <div class="article-option-tags"
+                         th:each="tag : ${article.tags}">
+                        <span th:text="${tag}">Tag</span>
+                    </div>
+                    <span class="article-option-arrow">-></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<th:block th:replace="~{fragments/site :: siteNewsletter}"></th:block>
+
+<!-- ===== FOOTER ===== -->
+<th:block th:replace="~{fragments/site :: siteFooter}"></th:block>
+
+<script th:src="@{/static/js/common.js}"></script>
+</body>
+</html>
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lwyatt.repository.mapper.ProjectMapper">
+
+    <resultMap id="ProjectMap" type="com.lwyatt.pojo.Project">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="github_link" property="githubLink"/>
+        <result column="image_path" property="imagePath"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <select id="listAll" resultMap="ProjectMap">
+        SELECT id, title, summary, github_link, image_path, created_at
+        FROM mvc_blog.projects
+        ORDER BY created_at DESC, id DESC
+    </select>
+
+    <select id="findById" resultMap="ProjectMap">
+        SELECT id, title, summary, github_link, image_path, created_at
+        FROM mvc_blog.projects
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO mvc_blog.projects (title, summary, github_link, image_path)
+        VALUES (#{title}, #{summary}, #{githubLink}, #{imagePath})
+    </insert>
+
+    <update id="update">
+        UPDATE mvc_blog.projects
+        SET
+            title = #{title},
+            summary = #{summary},
+            github_link = #{githubLink},
+            image_path = #{imagePath}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM mvc_blog.projects
+        WHERE id = #{id}
+    </delete>
+</mapper>

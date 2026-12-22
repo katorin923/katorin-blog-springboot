@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lwyatt.repository.mapper.ArticleMapper">
+
+    <resultMap id="ArticleBaseMap" type="com.lwyatt.pojo.Article">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="content_markdown" property="content"/>
+        <result column="category" property="category"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="tags_json" property="tags" typeHandler="com.lwyatt.repository.typehandler.StringArrayJsonTypeHandler"/>
+
+    </resultMap>
+
+    <resultMap id="ArticleSummaryMap" type="com.lwyatt.pojo.Article">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="summary" property="summary"/>
+        <result column="category" property="category"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="tags_json" property="tags" typeHandler="com.lwyatt.repository.typehandler.StringArrayJsonTypeHandler"/>
+    </resultMap>
+
+    <select id="listAll" resultMap="ArticleSummaryMap">
+        SELECT id, title, summary, category, created_at, tags_json
+        FROM mvc_blog.article
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="ArticleBaseMap">
+        SELECT id, title, summary, content_markdown, category, created_at, tags_json
+        FROM mvc_blog.article
+        WHERE id = #{id}
+    </select>
+
+    <select id="listLatest" resultMap="ArticleSummaryMap">
+        SELECT id, title, summary, category, created_at, tags_json
+        FROM mvc_blog.article
+        ORDER BY created_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO mvc_blog.article (title, summary, content_markdown, category, tags_json)
+        VALUES (
+            #{title},
+            #{summary},
+            #{content},
+            #{category},
+            #{tags, typeHandler=com.lwyatt.repository.typehandler.StringArrayJsonTypeHandler}
+        )
+    </insert>
+
+    <update id="update">
+        UPDATE mvc_blog.article
+        SET
+            title = #{title},
+            summary = #{summary},
+            content_markdown = #{content},
+            category = #{category},
+            tags_json = #{tags, typeHandler=com.lwyatt.repository.typehandler.StringArrayJsonTypeHandler}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM mvc_blog.article
+        WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="siteHeader(active)">
+    <div class="container header-inner">
+        <a th:href="@{/}" class="logo">Lwyatt-BLOG<span class="logo-dot">.</span></a>
+        <nav class="nav">
+            <a class="nav-link" th:href="@{/}"
+               th:classappend="${active == 'home'} ? ' active' : ''">首页</a>
+            <a class="nav-link" th:href="@{/articles}"    th:classappend="${active == 'articles'} ? ' active' : ''">文章</a>
+            <a class="nav-link" th:href="@{/projects}" th:classappend="${active == 'projects'} ? ' active' : ''">项目</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-folder-switcher"
+                    type="button"
+                    data-theme-switcher
+                    aria-label="Switch theme"
+                    title="Switch theme">
+                <span class="theme-folder-icon" aria-hidden="true">
+                    <span class="theme-file" data-theme-file="theme-current" style="--file-color:#6fc2ff;"></span>
+                    <span class="theme-file" data-theme-file="theme-handdrawn" style="--file-color:#fff9c4;"></span>
+                    <span class="theme-file" data-theme-file="theme-neobrutal" style="--file-color:#FF6B6B;"></span>
+                    <span class="theme-folder-tab"></span>
+                    <span class="theme-folder-body"></span>
+                </span>
+            </button>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+        <a th:href="@{/}" class="mobile-nav-link">首页〉</a>
+        <a th:href="@{/articles}" class="mobile-nav-link">文章</a>
+        <a th:href="@{/projects}" class="mobile-nav-link">项目</a>
+    </div>
+</header>
+<section class="about" id="about" th:fragment="siteAbout">
+    <div class="container about-inner">
+        <div class="about-avatar">
+            <div class="avatar-ring">
+                <div class="avatar-placeholder">L</div>
+            </div>
+        </div>
+        <div class="about-content">
+            <span class="section-tag">About Me</span>
+            <h2 class="about-title">你好，我是 Lwyatt</h2>
+            <p class="about-bio">在这里分享文章和个人项目。</p>
+            <div class="about-links">
+                <a th:href="@{/projects}" class="about-link">查看项目</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter" th:fragment="siteNewsletter">
+    <div class="container newsletter-inner">
+        <a th:href="@{/articles}" class="btn btn-primary">浏览文章</a>
+    </div>
+</section>
+
+<footer class="site-footer" th:fragment="siteFooter">
+    <div class="container footer-inner">
+        <span class="footer-logo">BLOG<span class="logo-dot">.</span></span>
+        <div class="footer-links"><a th:href="@{/}">首页</a></div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header admin-site-header" th:fragment="adminHeader(active)">
+    <div class="container header-inner">
+        <a th:href="@{/admin/dashboard}" class="logo">Lwyatt-ADMIN<span class="logo-dot">.</span></a>
+        <nav class="nav">
+            <a class="nav-link"
+               th:href="@{/admin/articles}"
+               th:classappend="${active == 'articles'} ? ' active' : ''">文章管理</a>
+            <a class="nav-link"
+               th:href="@{/admin/projects}"
+               th:classappend="${active == 'projects'} ? ' active' : ''">项目管理</a>
+            <a class="nav-link" th:href="@{/}" target="_blank" rel="noopener noreferrer">查看博客</a>
+            <a class="nav-link" th:href="@{/admin/logout}">退出登录</a>
+        </nav>
+        <button class="theme-folder-switcher"
+                type="button"
+                data-theme-switcher
+                aria-label="Switch theme"
+                title="Switch theme">
+            <span class="theme-folder-icon" aria-hidden="true">
+                <span class="theme-file" data-theme-file="theme-current" style="--file-color:#6fc2ff;"></span>
+                <span class="theme-file" data-theme-file="theme-handdrawn" style="--file-color:#fff9c4;"></span>
+                <span class="theme-file" data-theme-file="theme-neobrutal" style="--file-color:#FF6B6B;"></span>
+                <span class="theme-folder-tab"></span>
+                <span class="theme-folder-body"></span>
+            </span>
+            </button>
+        <button class="menu-btn" id="menuBtn" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+        <a class="mobile-nav-link" th:href="@{/admin/articles}">文章管理</a>
+        <a class="mobile-nav-link" th:href="@{/admin/projects}">项目管理</a>
+        <a class="mobile-nav-link" th:href="@{/}" target="_blank" rel="noopener noreferrer">查看博客</a>
+        <a class="mobile-nav-link" th:href="@{/admin/logout}">退出登录</a>
+    </div>
+</header>
+</body>
+</html>
